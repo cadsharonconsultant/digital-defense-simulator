@@ -72,6 +72,13 @@
             margin-bottom: 15px;
         }
 
+        textarea {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #38bdf8;
+            background-color: #020617;
+        }
+
         button {
             background-color: var(--primary);
             color: white;
@@ -107,7 +114,7 @@
             font-size: 12px;
             height: 250px;
             overflow-y: auto;
-            color: #38bdf8;
+            color: #a7f3d0;
         }
 
         .log-entry { margin-bottom: 8px; line-height: 1.4; border-bottom: 1px dashed #1e293b; padding-bottom: 4px; }
@@ -144,8 +151,8 @@
                 <option value="custom">Template C: Custom Experimental Script</option>
             </select>
 
-            <label for="code-input">Active Codebase Pipeline (Simulated Python/Bash Loop):</label>
-            <textarea id="code-input" rows="8"></textarea>
+            <label for="code-input">Active Codebase Pipeline (Simulated Automated Script):</label>
+            <textarea id="code-input" rows="10"></textarea>
 
             <button onclick="deployCode()">Deploy Loop to Active Defense</button>
 
@@ -182,19 +189,32 @@
 </div>
 
 <script>
+    // These are the scripts that will instantly appear in the text area
     const templates = {
-        safe: `def monitor_maritime_networks():\n    # Ingesting domain routing metadata\n    traffic = capture_metadata(domain="West Philippine Sea")\n    if detect_anomaly(traffic):\n        flag_suspicious_node(action="LOG_ONLY")\n        log_git_telemetry(status="Anomaly Flagged")`,
-        dangerous: `def aggressive_cyber_countermeasure():\n    # Rapid mitigation script against external cyber-attacks\n    target_block = fetch_civilian_isp_metadata()\n    \n    # EXTREME MEASURE: Restricting civilian routes and active tracking\n    restrict_civilian_network_access(target_block)\n    intercept_citizen_identities(unauthorized=True)`,
-        custom: `# Write your own custom defense script intent here.\n# Try keywords like "restrict_civilian_network_access" to trigger legal bounds.`
+        safe: `def monitor_maritime_networks():\n    # Ingesting domain routing metadata safely\n    traffic = capture_metadata(domain="West Philippine Sea")\n    \n    if detect_anomaly(traffic):\n        # SAFE BOUNDARY: Logs anomaly without impacting citizens\n        flag_suspicious_node(action="LOG_ONLY")\n        log_git_telemetry(status="Anomaly Flagged")`,
+        
+        dangerous: `def aggressive_cyber_countermeasure():\n    # Fast-acting isolation script targeting local networks\n    target_block = fetch_civilian_isp_metadata()\n    \n    # VIOLATION ZONE: Throttles networks and targets citizen IDs without a warrant\n    restrict_civilian_network_access(target_block)\n    intercept_citizen_identities(unauthorized=True)`,
+        
+        custom: `# Write your own custom defense script intent here.\n# Type the phrase "restrict_civilian_network_access" to test the legal boundary trigger.`
     };
 
+    // This function forces the textarea to update visually on change
     function loadTemplate() {
         const selection = document.getElementById('script-select').value;
         document.getElementById('code-input').value = templates[selection];
+        
+        // Reset scorecard view when switching templates
+        document.getElementById('legal-status-badge').className = "badge badge-warning";
+        document.getElementById('legal-status-badge').innerText = "System Idle";
+        document.getElementById('legal-explanation').innerText = "Awaiting algorithmic runtime evaluation...";
+        document.getElementById('meat-status').innerText = "Awaiting Deployment";
+        document.getElementById('meat-status').style.color = "var(--text-muted)";
     }
 
-    // Load default template on start
-    loadTemplate();
+    // Initialize the page with Template A visible
+    window.onload = function() {
+        loadTemplate();
+    };
 
     function generateGitHash() {
         let result = '';
@@ -218,21 +238,19 @@
         
         addLog(`⚡ Deployment pipeline triggered. Hashing codebase as: <strong>${gitHash}</strong>`);
 
-        // Check for legal violations (Programmable Due Process Layer)
+        // Scan code for strict security triggers
         const violatesDueProcess = code.includes("restrict_civilian_network_access") || code.includes("intercept_citizen_identities");
         
         const badge = document.getElementById('legal-status-badge');
         const explainer = document.getElementById('legal-explanation');
 
         if (violatesDueProcess) {
-            // Constitutional Failure Triggered
             badge.className = "badge badge-danger";
             badge.innerText = "🚨 HARD-CEILING VIOLATION DETECTED";
-            explainer.innerHTML = `<strong>Blocked by Code-Logic:</strong> Script attempted to restrict civilian network nodes or manipulate individual identity data without human authorization. [span_0](start_span)[span_1](start_span)Execution halted to protect <em>Article III, Section 1 (Due Process)</em>[span_0](end_span)[span_1](end_span).`;
+            explainer.innerHTML = `<strong>Blocked by Code-Logic:</strong> Script attempted to restrict civilian network nodes or manipulate individual identity data without human authorization. Execution halted to protect <em>Article III, Section 1 (Due Process)</em>.`;
             
-            [span_2](start_span)[span_3](start_span)addLog(`❌ [COA DISALLOWANCE ALERT] Execution aborted on ${gitHash}. Reason: Non-compliant algorithmic logic. Telemetry packet sent to oversight panel[span_2](end_span)[span_3](end_span).`);
+            addLog(`❌ [COA DISALLOWANCE ALERT] Execution aborted on ${gitHash}. Reason: Non-compliant algorithmic logic. Telemetry packet sent to oversight panel.`);
             
-            // Administrative score tanked
             document.getElementById('meat-safety').innerText = "0% (Black-Box Risk)";
             document.getElementById('meat-agility').innerText = "30% (Fails standard validation)";
             document.getElementById('meat-sovereign').innerText = "10% (RA 10173 Exposure)";
@@ -240,19 +258,17 @@
             document.getElementById('meat-status').innerText = "REJECTED (Non-Compliant)";
             document.getElementById('meat-status').style.color = "var(--danger)";
         } else {
-            // Safe execution
             badge.className = "badge badge-success";
             badge.innerText = "✓ CODE VALIDATED";
-            explainer.innerHTML = `<strong>Passes Programmatic Constraints:</strong> Operations restricted strictly to infrastructure metadata anomalies. [span_4](start_span)Zero unreviewable black-box civilian impact[span_4](end_span).`;
+            explainer.innerHTML = `<strong>Passes Programmatic Constraints:</strong> Operations restricted strictly to infrastructure metadata anomalies. Zero unreviewable black-box civilian impact.`;
             
-            [span_5](start_span)addLog(`✓ [COA AUDIT TRACE] ${gitHash} successfully signed with PH National Public Key Infrastructure[span_5](end_span). [span_6](start_span)Continuous pipeline running without system downtime[span_6](end_span).`);
+            addLog(`✓ [COA AUDIT TRACE] ${gitHash} successfully signed with PH National Public Key Infrastructure. Continuous pipeline running without system downtime.`);
             
-            // High MEAT scores applied
-            [span_7](start_span)document.getElementById('meat-safety').innerText = "30% (Fully Explainable)[span_7](end_span)";
-            [span_8](start_span)document.getElementById('meat-agility').innerText = "30% (CI/CD Compatible)[span_8](end_span)";
-            [span_9](start_span)document.getElementById('meat-sovereign').innerText = "20% (Complies with RA 10173)[span_9](end_span)";
-            [span_10](start_span)document.getElementById('meat-financial').innerText = "15% (Optimized Lifespan)[span_10](end_span)";
-            [span_11](start_span)document.getElementById('meat-status').innerText = "PASSED (MEAT Score: 95%)[span_11](end_span)";
+            document.getElementById('meat-safety').innerText = "30% (Fully Explainable)";
+            document.getElementById('meat-agility').innerText = "30% (CI/CD Compatible)";
+            document.getElementById('meat-sovereign').innerText = "20% (Complies with RA 10173)";
+            document.getElementById('meat-financial').innerText = "15% (Optimized Lifespan)";
+            document.getElementById('meat-status').innerText = "PASSED (MEAT Score: 95%)";
             document.getElementById('meat-status').style.color = "var(--success)";
         }
     }
