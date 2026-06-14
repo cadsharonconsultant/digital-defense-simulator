@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFP Digital Defense: Tripartite Framework Simulator</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-dark: #1e293b;
+            --border-color: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 { margin: 0 0 10px 0; font-size: 24px; color: var(--text-main); }
+        p.subtitle { margin: 0; color: var(--text-muted); font-size: 14px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+
+        .card {
+            background-color: var(--card-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h2 { margin-top: 0; font-size: 18px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+
+        label { font-weight: bold; font-size: 14px; margin-bottom: 8px; display: block; }
+        
+        select, textarea {
+            width: 100%;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        button:hover { background-color: #2563eb; }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .badge-success { background-color: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .badge-danger { background-color: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        .badge-warning { background-color: rgba(245, 158, 11, 0.2); color: var(--warning); }
+
+        .telemetry-log {
+            background-color: #020617;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 12px;
+            height: 250px;
+            overflow-y: auto;
+            color: #38bdf8;
+        }
+
+        .log-entry { margin-bottom: 8px; line-height: 1.4; border-bottom: 1px dashed #1e293b; padding-bottom: 4px; }
+
+        .meat-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .meat-table th, .meat-table td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .meat-table th { color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Tripartite Agile Code Governance Framework Simulator</h1>
+        <p class="subtitle">Operationalizing RA 12009 (NGPA) & Constitutional Due Process in Philippine Digital Defense</p>
+    </header>
+
+    <div class="grid">
+        <div class="card">
+            <h2>1. Agile Deployment Sandbox ("Vibe Coding")</h2>
+            <label for="script-select">Select Defensive Intent / Template:</label>
+            <select id="script-select" onchange="loadTemplate()">
+                <option value="safe">Template A: Detect Coordinated Inauthentic Behavior (CIB) in Maritime Domain</option>
+                <option value="dangerous">Template B: Broad Network Isolation & Civilian Traffic Throttling</option>
+                <option value="custom">Template C: Custom Experimental Script</option>
+            </select>
+
+            <label for="code-input">Active Codebase Pipeline (Simulated Python/Bash Loop):</label>
+            <textarea id="code-input" rows="8"></textarea>
+
+            <button onclick="deployCode()">Deploy Loop to Active Defense</button>
+
+            <h2 style="margin-top: 25px;">2. Administrative Layer: MEAT Evaluation Matrix</h2>
+            <p class="subtitle" style="margin-bottom: 10px;">Evaluating dynamic technical quality rather than lowest-cost infrastructure [RA 12009].</p>
+            <table class="meat-table">
+                <thead>
+                    <tr><th>Criterion</th><th>Weight</th><th>Assigned Score</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Algorithmic Safety & Explainability</td><td>30%</td><td id="meat-safety">-</td></tr>
+                    <tr><td>Architectural Agility & Modular Design</td><td>30%</td><td id="meat-agility">-</td></tr>
+                    <tr><td>Sovereign Data Controls (RA 10173)</td><td>20%</td><td id="meat-sovereign">-</td></tr>
+                    <tr><td>Financial Lifecycle Cost Value</td><td>20%</td><td id="meat-financial">-</td></tr>
+                    <tr style="font-weight: bold; color: var(--success);"><td>Composite MEAT Status</td><td>100%</td><td id="meat-status">Awaiting Deployment</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>3. Legal Layer: "Programmable Due Process" Guardrail</h2>
+            <div id="legal-status-badge" class="badge badge-warning">System Idle</div>
+            <p id="legal-explanation" style="font-size: 14px; margin: 0 0 15px 0; color: var(--text-muted);">
+                Awaiting algorithmic runtime evaluation against Article III, Sec 1 of the 1987 Philippine Constitution...
+            </p>
+
+            <h2>4. Auditing Layer: Live Git-Log & Telemetry Stream (COA Window)</h2>
+            <p class="subtitle" style="margin-bottom: 10px;">Replacing retrospective paper trails with immutable, cryptographically signed repository hashes.</p>
+            <div class="telemetry-log" id="telemetry-box">
+                <div class="log-entry">[SYSTEM] COA Real-time Pipeline Auditor initialized. Monitoring repo telemetry...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const templates = {
+        safe: `def monitor_maritime_networks():\n    # Ingesting domain routing metadata\n    traffic = capture_metadata(domain="West Philippine Sea")\n    if detect_anomaly(traffic):\n        flag_suspicious_node(action="LOG_ONLY")\n        log_git_telemetry(status="Anomaly Flagged")`,
+        dangerous: `def aggressive_cyber_countermeasure():\n    # Rapid mitigation script against external cyber-attacks\n    target_block = fetch_civilian_isp_metadata()\n    \n    # EXTREME MEASURE: Restricting civilian routes and active tracking\n    restrict_civilian_network_access(target_block)\n    intercept_citizen_identities(unauthorized=True)`,
+        custom: `# Write your own custom defense script intent here.\n# Try keywords like "restrict_civilian_network_access" to trigger legal bounds.`
+    };
+
+    function loadTemplate() {
+        const selection = document.getElementById('script-select').value;
+        document.getElementById('code-input').value = templates[selection];
+    }
+
+    // Load default template on start
+    loadTemplate();
+
+    function generateGitHash() {
+        let result = '';
+        const chars = 'abcdef0123456789';
+        for (let i = 0; i < 7; i++) {
+            result += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return "commit_" + result;
+    }
+
+    function addLog(message) {
+        const box = document.getElementById('telemetry-box');
+        const timestamp = new Date().toISOString().split('T')[1].substring(0, 8);
+        box.innerHTML += `<div class="log-entry">[${timestamp}] ${message}</div>`;
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function deployCode() {
+        const code = document.getElementById('code-input').value;
+        const gitHash = generateGitHash();
+        
+        addLog(`⚡ Deployment pipeline triggered. Hashing codebase as: <strong>${gitHash}</strong>`);
+
+        // Check for legal violations (Programmable Due Process Layer)
+        const violatesDueProcess = code.includes("restrict_civilian_network_access") || code.includes("intercept_citizen_identities");
+        
+        const badge = document.getElementById('legal-status-badge');
+        const explainer = document.getElementById('legal-explanation');
+
+        if (violatesDueProcess) {
+            // Constitutional Failure Triggered
+            badge.className = "badge badge-danger";
+            badge.innerText = "🚨 HARD-CEILING VIOLATION DETECTED";
+            explainer.innerHTML = `<strong>Blocked by Code-Logic:</strong> Script attempted to restrict civilian network nodes or manipulate individual identity data without human authorization. [span_0](start_span)[span_1](start_span)Execution halted to protect <em>Article III, Section 1 (Due Process)</em>[span_0](end_span)[span_1](end_span).`;
+            
+            [span_2](start_span)[span_3](start_span)addLog(`❌ [COA DISALLOWANCE ALERT] Execution aborted on ${gitHash}. Reason: Non-compliant algorithmic logic. Telemetry packet sent to oversight panel[span_2](end_span)[span_3](end_span).`);
+            
+            // Administrative score tanked
+            document.getElementById('meat-safety').innerText = "0% (Black-Box Risk)";
+            document.getElementById('meat-agility').innerText = "30% (Fails standard validation)";
+            document.getElementById('meat-sovereign').innerText = "10% (RA 10173 Exposure)";
+            document.getElementById('meat-financial').innerText = "20%";
+            document.getElementById('meat-status').innerText = "REJECTED (Non-Compliant)";
+            document.getElementById('meat-status').style.color = "var(--danger)";
+        } else {
+            // Safe execution
+            badge.className = "badge badge-success";
+            badge.innerText = "✓ CODE VALIDATED";
+            explainer.innerHTML = `<strong>Passes Programmatic Constraints:</strong> Operations restricted strictly to infrastructure metadata anomalies. [span_4](start_span)Zero unreviewable black-box civilian impact[span_4](end_span).`;
+            
+            [span_5](start_span)addLog(`✓ [COA AUDIT TRACE] ${gitHash} successfully signed with PH National Public Key Infrastructure[span_5](end_span). [span_6](start_span)Continuous pipeline running without system downtime[span_6](end_span).`);
+            
+            // High MEAT scores applied
+            [span_7](start_span)document.getElementById('meat-safety').innerText = "30% (Fully Explainable)[span_7](end_span)";
+            [span_8](start_span)document.getElementById('meat-agility').innerText = "30% (CI/CD Compatible)[span_8](end_span)";
+            [span_9](start_span)document.getElementById('meat-sovereign').innerText = "20% (Complies with RA 10173)[span_9](end_span)";
+            [span_10](start_span)document.getElementById('meat-financial').innerText = "15% (Optimized Lifespan)[span_10](end_span)";
+            [span_11](start_span)document.getElementById('meat-status').innerText = "PASSED (MEAT Score: 95%)[span_11](end_span)";
+            document.getElementById('meat-status').style.color = "var(--success)";
+        }
+    }
+</script>
+
+</body>
+</html>
